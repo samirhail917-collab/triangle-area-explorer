@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle Area Explorer</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17233b}main{max-width:720px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}label{display:block;margin:14px 0 6px;font-weight:650}input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c4d6;border-radius:9px}button{margin-top:18px;padding:12px 18px;border:0;border-radius:9px;background:#1456c8;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:20px;padding:16px;background:#eaf1ff;border-radius:10px;line-height:1.6}.note{color:#52627c}</style>
+</head>
+<body><main>
+<h1>Triangle Area Explorer</h1>
+<p>Calculate area from base and height, and optionally check it with Heron's formula from three sides.</p>
+<label>Base <input id="base" type="number" step="any" value="10"></label>
+<label>Height <input id="height" type="number" step="any" value="6"></label>
+<label>Side a (optional) <input id="a" type="number" step="any"></label>
+<label>Side b (optional) <input id="b" type="number" step="any"></label>
+<label>Side c (optional) <input id="c" type="number" step="any"></label>
+<button id="go">Calculate</button>
+<div id="out" aria-live="polite"></div>
+<p class="note">Formula: area = ½ × base × height. Heron: s = (a+b+c)/2, area = √(s(s−a)(s−b)(s−c)).</p>
+</main>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value);
+document.getElementById('go').onclick=()=>{const b=v('base'),h=v('height'),a=v('a'),bb=v('b'),c=v('c');let msg='Please enter a positive base and height.';if(b>0&&h>0){msg=`Area = ½ × ${b} × ${h} = <strong>${(0.5*b*h).toFixed(4)}</strong> square units.`;if(a>0&&bb>0&&c>0){const s=(a+bb+c)/2,x=s*(s-a)*(s-bb)*(s-c);msg+=x>0?`<br>Heron's formula gives <strong>${Math.sqrt(x).toFixed(4)}</strong> square units.`:'<br>Those three sides cannot form a triangle.';}}document.getElementById('out').innerHTML=msg;};
+document.getElementById('go').click();
+</script></body></html>
